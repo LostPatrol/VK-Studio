@@ -46,3 +46,9 @@
 测温参照 [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) 的传感器定义，使用 [PawnIO.Modules 0.2.12](https://github.com/namazso/PawnIO.Modules/tree/0.2.12) 的 AMDFamily17 和 IntelMSR 模块（LGPL-2.1-or-later）。USB 接口使用 [libusb-win32](https://github.com/mcuee/libusb-win32)（LGPL-2.0-or-later）。分发时须遵守各依赖的许可要求。
 
 主题解析使用 [yyjson 0.12.0](https://github.com/ibireme/yyjson/tree/0.12.0)（MIT）。
+
+## 许可证
+
+© 2026 LostPatrol。VK Studio 的原创代码、内置主题和文档采用 [GNU GPL 第 3 版](LICENSE)（`GPL-3.0-only`），不提供任何担保。第三方组件保留各自的许可。
+
+实拍照片 [lcd.jpg](docs/images/lcd.jpg) © 2026 LostPatrol，保留所有权利，不适用上述开源许可。详见[照片版权声明](docs/images/lcd.jpg.license)。
