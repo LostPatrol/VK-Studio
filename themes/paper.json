@@ -1,0 +1,27 @@
+{
+  "pages": [{
+    "name": "晴昼",
+    "color": "#F6F3E8",
+    "items": [
+      {"type":"rect","x":28,"y":30,"w":12,"h":23,"color":"#D54926"},
+      {"type":"text","x":51,"y":23,"w":214,"h":40,"text":"V K   /   S T U D I O","size":19,"color":"#173932","align":"left","font":"Bahnschrift","weight":600},
+      {"type":"text","x":247,"y":22,"w":204,"h":42,"text":"{date}","size":23,"color":"#173932","align":"right","font":"Bahnschrift","weight":400},
+      {"type":"rect","x":28,"y":73,"w":424,"h":2,"color":"#173932"},
+      {"type":"text","x":20,"y":79,"w":440,"h":138,"text":"{hhmm}","size":133,"color":"#173932","align":"center","font":"Bahnschrift","weight":600},
+      {"type":"rect","x":28,"y":226,"w":204,"h":133,"color":"#007665"},
+      {"type":"text","x":42,"y":234,"w":76,"h":34,"text":"CPU","size":22,"color":"#F6F3E8","align":"left","font":"Bahnschrift","weight":600},
+      {"type":"text","x":108,"y":234,"w":108,"h":34,"text":"{cpu.load}%","size":22,"color":"#F6F3E8","align":"right","font":"Bahnschrift","weight":400},
+      {"type":"text","x":40,"y":264,"w":180,"h":80,"text":"{value}°C","size":62,"color":"#F6F3E8","align":"left","font":"Bahnschrift","weight":600,"key":"cpu.temp"},
+      {"type":"rect","x":248,"y":226,"w":204,"h":133,"color":"#D54926"},
+      {"type":"text","x":262,"y":234,"w":76,"h":34,"text":"GPU","size":22,"color":"#F6F3E8","align":"left","font":"Bahnschrift","weight":600},
+      {"type":"text","x":328,"y":234,"w":108,"h":34,"text":"{gpu.load}%","size":22,"color":"#F6F3E8","align":"right","font":"Bahnschrift","weight":400},
+      {"type":"text","x":260,"y":264,"w":180,"h":80,"text":"{value}°C","size":62,"color":"#F6F3E8","align":"left","font":"Bahnschrift","weight":600,"key":"gpu.temp"},
+      {"type":"text","x":28,"y":378,"w":83,"h":36,"text":"RAM","size":20,"color":"#173932","align":"left","font":"Bahnschrift","weight":600},
+      {"type":"bar","x":102,"y":390,"w":263,"h":10,"key":"ram.load","color":"#173932","track":"#CAD2C7"},
+      {"type":"text","x":367,"y":378,"w":84,"h":36,"text":"{value}%","size":22,"color":"#173932","align":"right","font":"Bahnschrift","weight":600,"key":"ram.load"},
+      {"type":"text","x":28,"y":418,"w":83,"h":36,"text":"VRAM","size":20,"color":"#173932","align":"left","font":"Bahnschrift","weight":600},
+      {"type":"bar","x":102,"y":430,"w":263,"h":10,"key":"vram.load","color":"#173932","track":"#CAD2C7"},
+      {"type":"text","x":367,"y":418,"w":84,"h":36,"text":"{value}%","size":22,"color":"#173932","align":"right","font":"Bahnschrift","weight":600,"key":"vram.load"}
+    ]
+  }]
+}

@@ -1,0 +1,21 @@
+{
+  "pages": [
+    {
+      "name": "光轨",
+      "color": "#061221",
+      "animation": "orbit",
+      "fps": 10,
+      "items": [
+        { "type": "text", "x": 90, "y": 66, "w": 300, "h": 46, "text": "{time}", "size": 33, "color": "#F1F7FF", "align": "center"},
+        { "type": "ring", "x": 72, "y": 154, "w": 154, "h": 154, "key": "cpu.load", "color": "#48E4CF", "track": "#223146", "thickness": 9, "warn": 90},
+        { "type": "ring", "x": 254, "y": 154, "w": 154, "h": 154, "key": "gpu.load", "color": "#FF985B", "track": "#223146", "thickness": 9, "warn": 90},
+        { "type": "text", "x": 82, "y": 184, "w": 134, "h": 31, "text": "CPU", "size": 18, "color": "#48E4CF", "align": "center"},
+        { "type": "text", "x": 264, "y": 184, "w": 134, "h": 31, "text": "GPU", "size": 18, "color": "#FF985B", "align": "center"},
+        { "type": "text", "x": 82, "y": 207, "w": 134, "h": 63, "text": "{cpu.temp}°", "size": 44, "color": "#F1F7FF", "align": "center"},
+        { "type": "text", "x": 264, "y": 207, "w": 134, "h": 63, "text": "{gpu.temp}°", "size": 44, "color": "#F1F7FF", "align": "center"},
+        { "type": "text", "x": 88, "y": 336, "w": 304, "h": 36, "text": "RAM   {ram.load}%", "size": 20, "color": "#91A7C2", "align": "center"},
+        { "type": "bar", "x": 124, "y": 385, "w": 232, "h": 6, "key": "ram.load", "color": "#48E4CF", "track": "#223146", "warn": 90}
+      ]
+    }
+  ]
+}

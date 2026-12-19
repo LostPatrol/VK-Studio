@@ -1,0 +1,14 @@
+/build/
+/out/
+/themes/data.json
+/themes/defaults/
+.vs/
+.vscode/
+*.obj
+*.pdb
+*.user
+*.suo
+*.log
+*.vkstudio
+Thumbs.db
+Desktop.ini

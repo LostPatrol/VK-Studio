@@ -1,0 +1,61 @@
+{
+  "external": "data.json",
+  "ttl": 60,
+  "pages": [
+    {
+      "name": "系统监控",
+      "color": "#0A1220",
+      "items": [
+        { "type": "rect", "x": 24, "y": 26, "w": 5, "h": 24, "color": "#48E4CF"},
+        { "type": "text", "x": 40, "y": 17, "w": 200, "h": 40, "text": "SYSTEM", "size": 22, "color": "#F1F7FF", "align": "left", "weight": 700},
+        { "type": "text", "x": 233, "y": 13, "w": 222, "h": 46, "text": "{time}", "size": 29, "color": "#F1F7FF", "align": "right", "font": "Bahnschrift"},
+        { "type": "rect", "x": 24, "y": 68, "w": 432, "h": 1, "color": "#223146"},
+        { "type": "rect", "x": 239, "y": 93, "w": 1, "h": 242, "color": "#223146"},
+        { "type": "rect", "x": 24, "y": 98, "w": 8, "h": 8, "color": "#48E4CF"},
+        { "type": "text", "x": 42, "y": 89, "w": 120, "h": 26, "text": "CPU", "size": 18, "color": "#48E4CF", "align": "left"},
+        { "type": "text", "x": 24, "y": 117, "w": 199, "h": 99, "text": "{value}°C", "size": 73, "color": "#F1F7FF", "align": "left", "key": "cpu.temp", "warn": 80, "font": "Bahnschrift", "weight": 600},
+        { "type": "text", "x": 24, "y": 221, "w": 82, "h": 36, "text": "LOAD", "size": 16, "color": "#91A7C2", "align": "left"},
+        { "type": "text", "x": 104, "y": 213, "w": 115, "h": 47, "text": "{value}%", "size": 30, "color": "#48E4CF", "align": "right", "key": "cpu.load", "font": "Bahnschrift"},
+        { "type": "bar", "x": 24, "y": 265, "w": 195, "h": 7, "key": "cpu.load", "color": "#48E4CF", "track": "#223146", "warn": 90},
+        { "type": "graph", "x": 24, "y": 287, "w": 195, "h": 50, "key": "cpu.load", "color": "#48E4CF", "thickness": 2},
+        { "type": "rect", "x": 261, "y": 98, "w": 8, "h": 8, "color": "#FF985B"},
+        { "type": "text", "x": 279, "y": 89, "w": 120, "h": 26, "text": "GPU", "size": 18, "color": "#FF985B", "align": "left"},
+        { "type": "text", "x": 261, "y": 117, "w": 199, "h": 99, "text": "{value}°C", "size": 73, "color": "#F1F7FF", "align": "left", "key": "gpu.temp", "warn": 80, "font": "Bahnschrift", "weight": 600},
+        { "type": "text", "x": 261, "y": 221, "w": 82, "h": 36, "text": "LOAD", "size": 16, "color": "#91A7C2", "align": "left"},
+        { "type": "text", "x": 341, "y": 213, "w": 115, "h": 47, "text": "{value}%", "size": 30, "color": "#FF985B", "align": "right", "key": "gpu.load", "font": "Bahnschrift"},
+        { "type": "bar", "x": 261, "y": 265, "w": 195, "h": 7, "key": "gpu.load", "color": "#FF985B", "track": "#223146", "warn": 90},
+        { "type": "graph", "x": 261, "y": 287, "w": 195, "h": 50, "key": "gpu.load", "color": "#FF985B", "thickness": 2},
+        { "type": "rect", "x": 24, "y": 358, "w": 432, "h": 1, "color": "#223146"},
+        { "type": "rect", "x": 24, "y": 389, "w": 8, "h": 8, "color": "#9AABFF"},
+        { "type": "text", "x": 42, "y": 380, "w": 120, "h": 26, "text": "RAM", "size": 18, "color": "#9AABFF", "align": "left"},
+        { "type": "text", "x": 104, "y": 376, "w": 228, "h": 34, "text": "{ram.used} / {ram.total} GiB", "size": 19, "color": "#91A7C2", "align": "left", "decimals": 1},
+        { "type": "text", "x": 337, "y": 370, "w": 119, "h": 42, "text": "{ram.load}%", "size": 28, "color": "#F1F7FF", "align": "right", "font": "Bahnschrift"},
+        { "type": "bar", "x": 24, "y": 426, "w": 432, "h": 10, "key": "ram.load", "color": "#93A6FF", "track": "#223146", "warn": 90}
+      ]
+    },
+    {
+      "name": "波形",
+      "color": "#101831",
+      "animation": "wave",
+      "fps": 12,
+      "seconds": 8,
+      "items": [
+        { "type": "text", "x": 32, "y": 25, "w": 416, "h": 38, "text": "{date}", "size": 22, "color": "#91A7C2", "align": "left"},
+        { "type": "text", "x": 25, "y": 68, "w": 430, "h": 117, "text": "{time}", "size": 84, "color": "#F1F7FF", "align": "left", "font": "Bahnschrift"},
+        { "type": "text", "x": 32, "y": 195, "w": 416, "h": 38, "text": "CPU   {cpu.temp}°C     /     GPU   {gpu.temp}°C", "size": 25, "color": "#48E4CF", "align": "left"},
+        { "type": "text", "x": 32, "y": 253, "w": 416, "h": 38, "text": "{ext.status}", "size": 21, "color": "#91A7C2", "align": "left"}
+      ]
+    },
+    {
+      "name": "高温提醒",
+      "color": "#33151A",
+      "when": "cpu.temp",
+      "above": 85,
+      "items": [
+        { "type": "text", "x": 20, "y": 80, "w": 440, "h": 66, "text": "CPU TEMPERATURE", "size": 26, "color": "#FF985B", "align": "center"},
+        { "type": "text", "x": 20, "y": 147, "w": 440, "h": 162, "text": "{cpu.temp}°", "size": 112, "color": "#F1F7FF", "align": "center"},
+        { "type": "bar", "x": 48, "y": 351, "w": 384, "h": 12, "key": "cpu.temp", "color": "#FF985B", "track": "#223146", "warn": 90}
+      ]
+    }
+  ]
+}
