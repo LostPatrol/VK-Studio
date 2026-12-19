@@ -6,6 +6,10 @@
       "animation": "orbit",
       "fps": 10,
       "items": [
+        { "type": "text", "x": 61, "y": 114, "w": 176, "h": 30, "text": "{cpu.name}", "size": 18, "color": "#B9CBE0", "align": "center", "font": "Bahnschrift", "weight": 400},
+        { "type": "text", "x": 243, "y": 114, "w": 176, "h": 30, "text": "{gpu.name}", "size": 18, "color": "#B9CBE0", "align": "center", "font": "Bahnschrift", "weight": 400},
+        { "type": "text", "x": 100, "y": 261, "w": 98, "h": 24, "text": "{cpu.load}%", "size": 16, "color": "#48E4CF", "align": "center"},
+        { "type": "text", "x": 282, "y": 261, "w": 98, "h": 24, "text": "{gpu.load}%", "size": 16, "color": "#FF985B", "align": "center"},
         { "type": "text", "x": 90, "y": 66, "w": 300, "h": 46, "text": "{time}", "size": 33, "color": "#F1F7FF", "align": "center"},
         { "type": "ring", "x": 72, "y": 154, "w": 154, "h": 154, "key": "cpu.load", "color": "#48E4CF", "track": "#223146", "thickness": 9, "warn": 90},
         { "type": "ring", "x": 254, "y": 154, "w": 154, "h": 154, "key": "gpu.load", "color": "#FF985B", "track": "#223146", "thickness": 9, "warn": 90},
