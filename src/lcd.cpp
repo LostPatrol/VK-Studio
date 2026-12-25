@@ -125,82 +125,10 @@ public:
     }
 };
 
-// The two Windows clocks differ by suspend time. No hidden window or
-// polling thread is needed on this S3 system.
-static ULONGLONG suspendedMs(){
-    ULONGLONG active=0;
-    QueryUnbiasedInterruptTime(&active);
-    auto ticks=GetTickCount64();
-    return ticks>active/10000 ? ticks-active/10000 : 0;
-}
-
-class Connection {
-    std::optional<Panel> panel;
-    ULONGLONG slept=suspendedMs();
-    unsigned sent=0;
-    ULONGLONG lastRecovery=0;
-    bool* startupReady;
-public:
-    explicit Connection(bool* ready=nullptr):startupReady(ready){}
-    void connect(){
-        panel.emplace();
-        panel->probe();
-        panel->start();
-        sent=0;
-    }
-    bool resumeIfNeeded(HANDLE stop,bool failed=false) {
-        auto now=suspendedMs();
-        if(now<=slept+250 && !failed) return false;
-        if(failed && lastRecovery && GetTickCount64()-lastRecovery<30000)
-            throw "repeated USB failure after reconnect";
-        // Windows may complete an outstanding bulk transfer with an error
-        // before the next frame can observe the change in suspend time.
-        printf("RECONNECT: sleep_ms=%llu transfer_failed=%d\n",now>slept?now-slept:0,failed);
-        slept=now;
-        panel.reset();
-        for(int i=0;i<12;i++){
-            if(WaitForSingleObject(stop,1000)!=WAIT_TIMEOUT) throw "stopped during resume";
-            if(mythRunning()) throw "MythCool started";
-            try {
-                panel.emplace();
-                panel->probe();
-            } catch(const char* error) {
-                printf("Waiting for panel: %s\n",error);
-                panel.reset();
-                continue;
-            }
-            // Once identified, initialize only once. Never retry a partial
-            // hardware configuration or reset the composite USB device.
-            panel->start();
-            sent=0;
-            slept=suspendedMs();
-            lastRecovery=GetTickCount64();
-            return true;
-        }
-        throw "panel unavailable after resume";
-    }
-    bool send(HANDLE stop){
-        if(sent%10==0 && mythRunning()) throw "MythCool started";
-        try {
-            panel->send(frame,sent);
-        } catch(const char* error) {
-            printf("USB: %s, dropping unconfirmed frame\n",error);
-            if(startupReady && !*startupReady) throw;
-            resumeIfNeeded(stop,true);
-            return false;
-        }
-        ++sent;
-        if(sent==1){
-            if(startupReady) *startupReady=true;
-            puts("First frame accepted");
-        }
-        return true;
-    }
-};
-
+#include "connection.h"
 #include "dashboard.h"
 
-int wmain(int argc,wchar_t** argv) try {
+static int execute(int argc,wchar_t** argv) {
     setvbuf(stdout,nullptr,_IONBF,0);
     constexpr auto eventName=L"Local\\VK.LCD.Stop.v1";
     if(argc==2 && !wcscmp(argv[1],L"stop")){
@@ -223,9 +151,17 @@ int wmain(int argc,wchar_t** argv) try {
         if(startup){
             int code=retryStartup([&](bool& ready){
                 if(WaitForSingleObject(stop,0)!=WAIT_TIMEOUT) return 0;
-                if(mythRunning()) return 1;
-                try{return dashboard(argv[2],0,true,nullptr,stop,&ready);}
-                catch(const char* reason){fprintf(stderr,"LCD: %s\n",reason);return 1;}
+                try {
+                    return dashboard(argv[2],0,true,nullptr,stop,&ready);
+                } catch(const MythActive&){
+                    if(ready) throw;
+                    lcdLog("startup blocked by MythCool");
+                    return 1;
+                }
+                catch(const char* reason){
+                    lcdLog("display error=%s",reason);
+                    return 1;
+                }
             },[&](uint64_t ms){
                 return WaitForSingleObject(stop,DWORD(ms))!=WAIT_TIMEOUT;
             },GetTickCount64);
@@ -331,9 +267,29 @@ int wmain(int argc,wchar_t** argv) try {
     printf("DONE: frames=%u missing=%u late=%u live_ms=%llu\n",frames,missing,late,GetTickCount64()-start);
     CloseHandle(stop);
     return missing ? 3 : 0;
-} catch(const char* reason){
-    fprintf(stderr,"LCD: %s\n",reason);
-    return 1;
 }
 
-
+int wmain(int argc,wchar_t** argv){
+    bool run=argc>=3 && !wcscmp(argv[1],L"run");
+    if(run) SetUnhandledExceptionFilter(lcdCrash);
+    int code=1;
+    try {
+        code=execute(argc,argv);
+    } catch(const StopRequested&){
+        return 0;
+    } catch(const MythActive&){
+        if(run) lcdLog("exit code=1 MythCool active");
+        fprintf(stderr,"MythCool active\n");
+        return 1;
+    } catch(const char* reason){
+        if(run) lcdLog("exit code=1 reason=%s",reason);
+        fprintf(stderr,"LCD: %s\n",reason);
+        return 1;
+    } catch(const std::exception& e){
+        if(run) lcdLog("exit code=1 exception=%s",e.what());
+        fprintf(stderr,"LCD: %s\n",e.what());
+        return 1;
+    }
+    if(run && code) lcdLog("exit code=%d",code);
+    return code;
+}

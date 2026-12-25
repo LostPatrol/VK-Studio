@@ -36,3 +36,5 @@ New-Item -ItemType Directory -Force build/tests/startup-test | Out-Null
 $setup = 'call "' + $vs + '\VC\Auxiliary\Build\vcvars64.bat" >nul && cd build\tests\startup-test'
 & cmd.exe /d /c ($setup+' && cl /nologo /utf-8 /O2 /MD /std:c++20 /EHsc ..\..\..\tests\startup_retry.cpp && startup_retry.exe')
 if($LASTEXITCODE){throw "Startup retry test failed ($LASTEXITCODE)"}
+& cmd.exe /d /c ($setup+' && cl /nologo /utf-8 /O2 /MD /std:c++20 /EHsc /DNOMINMAX ..\..\..\tests\connection.cpp && connection.exe')
+if($LASTEXITCODE){throw "Display recovery test failed ($LASTEXITCODE)"}

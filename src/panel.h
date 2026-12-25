@@ -8,6 +8,7 @@
 #include <cstring>
 #include <cwchar>
 #include <lusb0_usb.h>
+#include "lcd_log.h"
 
 // Adapted from hogancv/valkyrie-240-lcd and itsmylife44/LcdFusion (MIT).
 // MCVKA05 only. USB ID is shared by incompatible panels.
@@ -17,18 +18,21 @@ constexpr Report header{0xff,0,0,0,0,0x1e,1,0xe0};
 constexpr Report trailer{0xff,0xc0};
 static_assert(sizeof(Frame)==460816);
 
+struct MythActive {};
 inline bool mythRunning() {
     auto snap=CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS,0);
-    if (snap==INVALID_HANDLE_VALUE) return true;
+    if (snap==INVALID_HANDLE_VALUE) throw "process snapshot failed";
     PROCESSENTRY32W p{};
     p.dwSize=sizeof p;
-    bool busy=true;
+    bool busy=false;
     if (Process32FirstW(snap,&p)) {
         do {
             busy=!_wcsicmp(p.szExeFile,L"MythCool.exe") || !_wcsicmp(p.szExeFile,L"MythCoolLite.exe");
         } while(!busy && Process32NextW(snap,&p));
     }
+    DWORD status=GetLastError();
     CloseHandle(snap);
+    if(!busy && status!=ERROR_NO_MORE_FILES) throw "process enumeration failed";
     return busy;
 }
 
@@ -138,7 +142,7 @@ public:
         if(hid!=INVALID_HANDLE_VALUE) CloseHandle(hid);
     }
     void probe(){
-        if(mythRunning()) throw "Exit MythCool before accessing LCD";
+        if(mythRunning()) throw MythActive{};
         openHid();
         auto chip=reg(0xf000);
         auto port=reg(0x31)[3];
@@ -176,7 +180,7 @@ public:
     }
     void send(Frame& frame,unsigned index){
         int n=write(dev,4,reinterpret_cast<char*>(frame.data()),int(frame.size()),1500);
-        if(n!=int(frame.size())) { printf("bulk returned %d\n",n); throw "incomplete USB frame"; }
+        if(n!=int(frame.size())) { lcdLog("bulk returned=%d expected=%zu",n,frame.size()); throw "incomplete USB frame"; }
         if(!index){
             auto gate=reg(0xf507)[3];
             exchange({0xb6,0xf5,7,BYTE(gate&~2)});

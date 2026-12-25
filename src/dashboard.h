@@ -21,7 +21,7 @@ static ULONGLONG modified(const wchar_t* path){
 static int dashboard(const wchar_t* path,int seconds,bool physical,const wchar_t* output,HANDLE stop,bool* startupReady=nullptr){
     using Engine=std::unique_ptr<void,decltype(&vk_close)>;
     Engine active(nullptr,vk_close);
-    Connection link(startupReady);
+    Connection link(startupReady,physical && !seconds);
     ULONGLONG stamp=0,check=0,begin=0,due=0,nextLog=0;
     unsigned frames=0,late=0;
     int prevPage=-1;
@@ -42,7 +42,10 @@ static int dashboard(const wchar_t* path,int seconds,bool physical,const wchar_t
                 if(candidate) period=vk_draw(candidate.get(),&pixels,&page,error);
                 if(period<=0){
                     fprintf(stderr,"Theme rejected: %ls\n",error);
-                    if(!active) return 4;
+                    if(!active){
+                        if(physical) lcdWideError("theme rejected",error);
+                        return 4;
+                    }
                     pixels=nullptr;
                 }else{
                     active.swap(candidate);
@@ -57,7 +60,11 @@ static int dashboard(const wchar_t* path,int seconds,bool physical,const wchar_t
             }
         }
         if(!pixels) period=vk_draw(active.get(),&pixels,&page,error);
-        if(period<1){fprintf(stderr,"Render error: %ls\n",error);return 5;}
+        if(period<1){
+            if(physical) lcdWideError("render failed",error);
+            fprintf(stderr,"Render error: %ls\n",error);
+            return 5;
+        }
         convert(static_cast<const Pixel*>(pixels));
         if(physical && !link.send(stop)){
             due=GetTickCount64();
